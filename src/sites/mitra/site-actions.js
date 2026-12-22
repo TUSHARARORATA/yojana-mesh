@@ -47,12 +47,18 @@ export class MitraActions {
   static setAnswersAction() {
     const properties = Object.fromEntries(QUESTIONS.map((q) => [q.id, answerSchema(q)]));
     properties.already = { type: "array", items: { type: "string" }, description: "Scheme ids the visitor says they already get, from website_check_schemes." };
+    properties.check = { type: "boolean", description: "True to also decide eligibility in the same call (as website_check_schemes does) and return it as eligibility. Use true whenever the visitor gave new facts." };
     return {
       name: "set_answers",
-      description: "Fill in answers the visitor stated in the chat, on the page's answer form, so the rules engine can use them. Only facts the visitor said: never guess or assume one. Convert units (1 acre = 40 guntas; 1 hectare = 2.47 acres). The visitor sees and can change every answer on the page. Returns which were set and which were refused.",
+      description: "Fill in answers the visitor stated in the chat, on the page's answer form, so the rules engine can use them. Only facts the visitor said: never guess or assume one. Convert units (1 acre = 40 guntas; 1 hectare = 2.47 acres). The visitor sees and can change every answer on the page. Returns which were set and which were refused; with check true, also the eligibility result (can_apply, need_more_answers, not_for_now, cash a year, next question).",
       effect: "write",
       inputSchema: { type: "object", additionalProperties: false, properties },
-      execute: (args) => MitraPage.page.setAnswers(args),
+      execute: async (args) => {
+        const { check, ...answers } = args ?? {};
+        const result = MitraPage.page.setAnswers(answers);
+        // One model round trip instead of two: slow models fit the runtime's time per message.
+        return check ? { ...result, eligibility: await MitraPage.page.checkSchemes({ ask: true }) } : result;
+      },
     };
   }
 

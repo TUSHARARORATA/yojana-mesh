@@ -24,7 +24,7 @@ export async function buildMitra({ urls, distRoot, desks, quiet, helpers }) {
   writeFileSync(join(out, "desks.json"), `${JSON.stringify({ format: "yojana-desk/v1", desks: known.map(({ id, names, about, url, network_url }) => ({ id, name: names.en, about: about.en, url, network_url })) }, null, 2)}\n`);
   const central = desks.find((d) => d.id === "central");
   const karnataka = desks.find((d) => d.id === "karnataka");
-  const values = { CENTRAL_NETWORK_URL: central.network_url, KARNATAKA_NETWORK_URL: karnataka.network_url, RULES_UPDATED };
+  const values = { MODEL: helpers.MODEL, CENTRAL_NETWORK_URL: central.network_url, KARNATAKA_NETWORK_URL: karnataka.network_url, RULES_UPDATED };
   writeFileSync(join(out, `${MITRA.network}.hocon`), fill(readFileSync(join(ROOT, "src", "sites", "mitra", "mitra.hocon.tmpl"), "utf8"), values));
   writeFileSync(join(out, "index.html"), fill(readFileSync(join(out, "index.html"), "utf8"), values));
   writeFileSync(join(out, "styles.css"), stylesheet({ ...MITRA.theme, soft: "#e9eefb" }));

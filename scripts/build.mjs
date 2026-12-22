@@ -12,6 +12,13 @@ import { execFileSync } from "node:child_process";
 import { DESKS, MITRA, RULES_UPDATED, TARGETS } from "../src/config.mjs";
 import { FORMAT, sha256Hex, validateDesk } from "../src/kit/desk-format.js";
 
+// The model every site names (the visitor brings the key). Otari by default, as the
+// challenge asks. YM_ROUTER and YM_MODEL point a local test build at another provider.
+export const MODEL = {
+  router: process.env.YM_ROUTER || "https://api.otari.ai/api/v1",
+  name: process.env.YM_MODEL || "alibaba/qwen3.8-flash",
+};
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const VENDOR = join(ROOT, "vendor", "agentify-website");
 
@@ -165,9 +172,9 @@ function manifest(o) {
       sample_queries: o.samples,
     }],
     llm_router: {
-      base_url: "https://api.otari.ai/api/v1",
+      base_url: MODEL.router,
       mock: false,
-      byok_router: "https://api.otari.ai/api/v1",
+      byok_router: MODEL.router,
     },
     allowed_peers: o.peers,
     peer_policy: { mode: "closed", deny_origins: [], note: o.note },
@@ -236,6 +243,7 @@ async function buildDesk(desk, urls, distRoot, quiet) {
     + `export const SITE = ${JSON.stringify({ network: desk.network, callers: [mitraOrigin] })};\n`);
   const sample = schemes.find((s) => s.id === "pmfme" || s.id === "krishi-bhagya") ?? schemes[0];
   const values = {
+    MODEL: MODEL.name,
     TITLE: `${desk.name.en} · Yojana Mesh`,
     NAME_EN: desk.name.en,
     ABOUT_EN: desk.about.en,
@@ -349,7 +357,7 @@ export async function buildAll(target, quiet = false) {
   if (existsSync(mitraBuild)) {
     const { buildMitra } = await import(mitraBuild);
     const pageHeaders = (network, partners) => headers(network, partners, target === "prod");
-    mitra = await buildMitra({ urls, distRoot, desks, quiet, helpers: { copyBase, stylesheet, favicon, headers: pageHeaders, manifest, buildNetwork, fill, originOf, ROOT } });
+    mitra = await buildMitra({ urls, distRoot, desks, quiet, helpers: { MODEL: MODEL.name, copyBase, stylesheet, favicon, headers: pageHeaders, manifest, buildNetwork, fill, originOf, ROOT } });
   }
   for (const site of ["mitra", ...desks.map((d) => d.id)]) {
     if (existsSync(join(distRoot, site, "index.html"))) {
