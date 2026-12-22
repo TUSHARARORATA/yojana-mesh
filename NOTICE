@@ -1,0 +1,12 @@
+Yojana Mesh
+Copyright (c) 2026 TUSHARARORATA. MIT License (see LICENSE).
+
+This project includes, unchanged, the agent runtime, build scripts and templates of the
+agentify-website skill from https://github.com/cognizant-ai-labs/agentic-web
+(commit a54a1e499ad0), under the Apache License 2.0.
+See vendor/agentify-website/LICENSE. They are copied to runtime/ in each built site.
+
+The scheme data in data/schemes/ and the rules engine and questions in src/kit/ are
+adapted from the author's earlier project Yojane Mitra (December 2026). Each scheme
+links to the official page it was checked against. The desks are demos, not
+government services.

@@ -1,0 +1,71 @@
+{
+  "id": "soil-health-card",
+  "level": "central",
+  "tags": [
+    "soil_test"
+  ],
+  "gate": [
+    "soil_test"
+  ],
+  "name": {
+    "en": "Soil Health Card (soil test)",
+    "kn": "ಮಣ್ಣು ಆರೋಗ್ಯ ಚೀಟಿ (ಮಣ್ಣು ಪರೀಕ್ಷೆ)",
+    "hi": "मृदा स्वास्थ्य कार्ड (मिट्टी की जाँच)",
+    "mr": "मृदा आरोग्य पत्रिका (माती परीक्षण)"
+  },
+  "benefit": {
+    "en": "Your soil tested for 12 nutrients and pH, with a card that says which fertiliser to use, and how much, for each crop.",
+    "kn": "ನಿಮ್ಮ ಮಣ್ಣಿನ 12 ಪೋಷಕಾಂಶ ಮತ್ತು ಪಿಎಚ್ ಪರೀಕ್ಷೆ, ಪ್ರತಿ ಬೆಳೆಗೆ ಯಾವ ಗೊಬ್ಬರ ಎಷ್ಟು ಹಾಕಬೇಕು ಎಂಬ ಚೀಟಿಯೊಂದಿಗೆ.",
+    "hi": "आपकी मिट्टी की 12 पोषक तत्वों और पीएच (pH) की जाँच, और एक कार्ड जो बताता है कि हर फसल के लिए कौन-सी खाद कितनी डालनी है।",
+    "mr": "तुमच्या मातीची 12 पोषक घटक आणि सामू (pH) यांची तपासणी, आणि प्रत्येक पिकासाठी कोणते खत किती वापरायचे हे सांगणारी पत्रिका."
+  },
+  "rules": [
+    {
+      "field": "farmer_type",
+      "op": "in",
+      "value": [
+        "owner",
+        "tenant"
+      ],
+      "text": {
+        "en": "For farmers who cultivate land, their own or leased.",
+        "kn": "ಸ್ವಂತ ಅಥವಾ ಗುತ್ತಿಗೆ ಜಮೀನಿನಲ್ಲಿ ಕೃಷಿ ಮಾಡುವ ರೈತರಿಗೆ.",
+        "hi": "उन किसानों के लिए जो ज़मीन पर खेती करते हैं, चाहे ज़मीन अपनी हो या पट्टे पर ली हुई।",
+        "mr": "जे शेतकरी जमीन कसतात, मग ती स्वतःची असो किंवा भाडेपट्ट्याने घेतलेली, त्यांच्यासाठी."
+      }
+    }
+  ],
+  "documents": [
+    {
+      "en": "Aadhaar card",
+      "kn": "ಆಧಾರ್ ಕಾರ್ಡ್",
+      "hi": "आधार कार्ड",
+      "mr": "आधार कार्ड"
+    },
+    {
+      "en": "Land record (RTC / Pahani)",
+      "kn": "ಪಹಣಿ (ಆರ್‌ಟಿಸಿ)",
+      "hi": "भूमि रिकॉर्ड (आरटीसी / पहाणी)",
+      "mr": "जमिनीचा उतारा (आरटीसी / पहाणी)"
+    },
+    {
+      "en": "Mobile number",
+      "kn": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+      "hi": "मोबाइल नंबर",
+      "mr": "मोबाईल क्रमांक"
+    }
+  ],
+  "apply": {
+    "en": "Ask the Raitha Samparka Kendra or block agriculture officer; staff collect the sample and the card is made on the Soil Health portal.",
+    "kn": "ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ; ಸಿಬ್ಬಂದಿ ಮಣ್ಣಿನ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆ, ಮಣ್ಣು ಆರೋಗ್ಯ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಚೀಟಿ ತಯಾರಾಗುತ್ತದೆ.",
+    "hi": "रैता संपर्क केंद्र या ब्लॉक कृषि अधिकारी से पूछें; कर्मचारी मिट्टी का नमूना लेते हैं और मृदा स्वास्थ्य पोर्टल पर कार्ड बनता है।",
+    "mr": "रैता संपर्क केंद्र किंवा तालुका (ब्लॉक) कृषी अधिकाऱ्यांकडे विचारा; कर्मचारी मातीचा नमुना घेतात आणि मृदा आरोग्य पोर्टलवर पत्रिका तयार होते.",
+    "url": "https://www.soilhealth.dac.gov.in/home"
+  },
+  "source": {
+    "url": "https://www.myscheme.gov.in/schemes/rkvyshfshc",
+    "title": "myScheme: Soil Health Card (RKVY Soil Health and Fertility)",
+    "checked": "2026-12-14"
+  },
+  "form": true
+}

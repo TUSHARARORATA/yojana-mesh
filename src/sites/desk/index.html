@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{ABOUT_EN}}">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/desk-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="row">
+      <div>
+        <div class="brand" id="desk-name">{{NAME_EN}}</div>
+        <div class="sub">Yojana Mesh · scheme desk</div>
+      </div>
+      <label>Language
+        <select id="language">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिंदी</option>
+          <option value="mr">मराठी</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <p class="notice" id="demo-notice">Demo desk, built from public scheme pages. Not an official government website.</p>
+    <h1 id="desk-about">{{ABOUT_EN}}</h1>
+    <p class="lead" id="desk-speaks"></p>
+
+    <section aria-labelledby="schemes-heading">
+      <h2 id="schemes-heading">Schemes on this desk</h2>
+      <p><label for="filter" id="filter-label">Show</label> <select id="filter"></select></p>
+      <div id="scheme-list" class="grid cols-3"></div>
+    </section>
+
+    <div class="grid cols-2">
+      <section class="panel" aria-labelledby="app-heading">
+        <h2 id="app-heading">Start an application (demo)</h2>
+        <p id="app-note"></p>
+        <form id="application" novalidate>
+          <div class="field">
+            <label for="app-scheme" id="app-scheme-label">Scheme</label>
+            <select id="app-scheme" name="scheme"></select>
+          </div>
+          <div class="field">
+            <label for="app-name" id="app-name-label">Full name</label>
+            <input id="app-name" name="name" autocomplete="name" maxlength="80" aria-describedby="app-name-error">
+            <p class="field-error" id="app-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="app-mobile" id="app-mobile-label">Mobile number</label>
+            <input id="app-mobile" name="mobile" type="tel" autocomplete="tel-national" maxlength="14" aria-describedby="app-mobile-error">
+            <p class="field-error" id="app-mobile-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="app-village" id="app-village-label">Village or town</label>
+            <input id="app-village" name="village" autocomplete="address-level2" maxlength="80" aria-describedby="app-village-error">
+            <p class="field-error" id="app-village-error" hidden></p>
+          </div>
+          <button id="app-submit" type="submit">Get my acknowledgement number</button>
+          <p class="done" id="app-done" tabindex="-1" role="status" hidden></p>
+        </form>
+        <h3 id="received-heading">Applications started in this browser</h3>
+        <ul id="received"></ul>
+      </section>
+      <section class="panel" aria-labelledby="files-heading">
+        <h2 id="files-heading">Public files of this desk</h2>
+        <p>Any agent site can load this desk's agent network, ask its assistant, and read its rules file. The rules file is pinned by its SHA-256 fingerprint in <code>agent-manifest.json</code>, so a citizen's browser refuses a changed copy.</p>
+        <ul id="files"></ul>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask {{NAME_EN}}</h2>
+      <p>The assistant answers only from this desk's published rules, and can open the application form for you.</p>
+      <p class="assistant-note">Your messages and this page's scheme data go to the AI provider you choose in the settings below. Your name and mobile number are typed only in the form, never in the chat.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    Part of <a href="{{MITRA_URL}}">Yojana Mesh</a>: open, agent-readable scheme desks. Rules last read from official pages on {{RULES_UPDATED}}. Guidance only; the office makes the final decision.
+  </footer>
+</body>
+</html>

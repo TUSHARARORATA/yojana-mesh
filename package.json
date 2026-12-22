@@ -1,0 +1,19 @@
+{
+  "name": "yojana-mesh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open agentic scheme desks for Indian farmers: rules travel to the citizen's browser, answers never leave it.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs --target local",
+    "build:prod": "node scripts/build.mjs --target prod",
+    "serve": "node scripts/serve-all.mjs",
+    "test": "node scripts/build.mjs --target local --quiet && node --test \"tests/*.test.mjs\"",
+    "validate-desk": "node src/kit/validate-desk.mjs",
+    "deploy": "node scripts/build.mjs --target prod --quiet && node scripts/deploy.mjs"
+  }
+}

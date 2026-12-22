@@ -1,0 +1,11 @@
+node_modules/
+/dist/
+/demo/
+/video/demo/
+.env
+.env.*
+*.log
+/results/
+/conformance-results/
+.DS_Store
+.netlify/

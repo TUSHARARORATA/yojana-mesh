@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yojana Mitra · find the farm schemes you can get</title>
+  <meta name="description" content="Each government department publishes its own scheme desk. Yojana Mitra reads their rules in your browser and decides eligibility there, so your answers never leave this tab.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/mitra-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="row">
+      <div>
+        <div class="brand">Yojana Mitra · ಯೋಜನಾ ಮಿತ್ರ</div>
+        <div class="sub" data-t="tagline">Find the farm schemes you qualify for. Your answers stay in this tab.</div>
+      </div>
+      <label>Language / ಭಾಷೆ / भाषा
+        <select id="language">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिंदी</option>
+          <option value="mr">मराठी</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" data-t="hero">The rules come to your answers. Your answers never go to the rules.</h1>
+      <p class="lead" data-t="heroSub"></p>
+      <ol class="flow" aria-label="How it works">
+        <li><strong>1</strong> <span>Desks publish rules + SHA-256</span></li>
+        <li><strong>2</strong> <span>You allow a desk</span></li>
+        <li><strong>3</strong> <span>Code checks rules in this tab</span></li>
+        <li><strong>4</strong> <span>Apply in the desk's own window</span></li>
+      </ol>
+    </section>
+
+    <div class="grid cols-2 workspace">
+      <section class="panel" aria-labelledby="answers-heading">
+        <h2 id="answers-heading" data-t="answers">Your answers</h2>
+        <p class="lead" data-t="answersNote">Kept in this tab only.</p>
+        <div id="questions"></div>
+        <div class="row-actions">
+          <button id="check" type="button" data-t="check">Check my schemes</button>
+          <button id="clear" type="button" class="secondary" data-t="clear">Clear answers</button>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="panel" aria-labelledby="desks-heading">
+          <h2 id="desks-heading" data-t="desks">Scheme desks</h2>
+          <p class="lead" data-t="desksNote">Nothing is fetched from a desk until you allow it.</p>
+          <div id="desk-list" class="grid"></div>
+          <form id="add-desk" class="add-desk">
+            <label for="desk-url" data-t="addDesk">Add a desk by its network URL</label>
+            <div class="row-actions">
+              <input id="desk-url" name="url" type="url" placeholder="https://…/your_scheme_desk" aria-describedby="add-desk-msg">
+              <button type="submit" class="small" data-t="add">Add</button>
+            </div>
+            <p id="add-desk-msg" class="field-error" hidden></p>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="results-heading" aria-live="polite">
+          <h2 id="results-heading" data-t="results">Your schemes</h2>
+          <div id="results"></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Yojana Mitra</h2>
+      <p>Tell it about your farm and family in your own words. It fills in your answers on this page, asks each desk for permission, and explains the result. It can ask a desk about documents and start an application in the desk's own window.</p>
+      <p class="assistant-note">Your chat messages go to the AI provider you choose in the settings below. Answers you pick in the form above are not sent to it. No desk ever receives your answers: desks only get a scheme id and a question.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="panel how" aria-labelledby="how-heading">
+      <h2 id="how-heading" data-t="how">How this works</h2>
+      <ul>
+        <li><strong>Each department speaks for itself.</strong> A scheme desk is an ordinary website with its own agent network and a rules file in the open <code>yojana-desk/v1</code> format, pinned by SHA-256 in its <code>agent-manifest.json</code>.</li>
+        <li><strong>Rules travel, answers stay.</strong> After you allow a desk, this page downloads its public rules, checks the fingerprint, and decides eligibility with plain code in this tab. A changed or broken rules file is refused.</li>
+        <li><strong>The model explains, code decides.</strong> The assistant fills in answers and reads results; it cannot mark you eligible.</li>
+        <li><strong>Applying happens on the desk.</strong> The desk opens its own window, where you type your name and mobile. The chat only gets the acknowledgement number.</li>
+        <li><strong>Anyone can run a desk.</strong> A district office, an NGO or another state can publish a desk with the open kit and the <a href="https://github.com/TUSHARARORATA/yojana-mesh">validator</a>, and you can add it above by its network URL.</li>
+      </ul>
+      <p>Public files: <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./yojana_mitra.network.json">yojana_mitra.network.json</a> · <a href="./links.json">links.json</a> · <a href="./desks.json">desks.json</a></p>
+    </section>
+  </main>
+  <footer class="site">
+    <p data-t="disclaimer">Guidance only. The office makes the final decision.</p>
+    <p>Yojana Mesh · open source (MIT) · scheme rules read from official pages on {{RULES_UPDATED}} · built on the Worldwide Agentic Web MVP spec.</p>
+  </footer>
+</body>
+</html>
