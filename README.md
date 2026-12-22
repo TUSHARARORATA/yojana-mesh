@@ -9,6 +9,7 @@ Open Agentic Web Challenge · three agent websites on three origins · two-agent
 [**Live: Yojana Mitra**](https://yojana-mesh.web.app/) ·
 [**Central desk**](https://yojana-mesh-central.web.app/) ·
 [**Karnataka desk**](https://yojana-mesh-karnataka.web.app/) ·
+[**Demo video (1:48)**](https://youtu.be/4FejMDIvC8c) ·
 [**How it works**](#5-how-it-works) ·
 [**Try it locally**](#4-try-it)
 
