@@ -9,9 +9,9 @@ export const TARGETS = {
     karnataka: "http://[::1]:8082/",
   },
   prod: {
-    mitra: "https://yojana-mesh.netlify.app/",
-    central: "https://yojana-mesh-central.netlify.app/",
-    karnataka: "https://yojana-mesh-karnataka.netlify.app/",
+    mitra: "https://yojana-mesh.web.app/",
+    central: "https://yojana-mesh-central.web.app/",
+    karnataka: "https://yojana-mesh-karnataka.web.app/",
   },
 };
 

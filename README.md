@@ -4,11 +4,11 @@
 
 **A farmer's assistant that checks central and Karnataka farm schemes across two separate government-style scheme desks, without sending the farmer's answers to either one. Each desk publishes its rules with a SHA-256 fingerprint. The citizen's browser fetches them only after the farmer allows it, checks the fingerprint and decides eligibility with plain code, not with a model.**
 
-Open Agentic Web Challenge · three agent websites on three origins · two-agent network · consent before every desk · 4 languages · 33 tests · official conformance check: PASS on all three sites
+Open Agentic Web Challenge · three agent websites on three origins · two-agent network · consent before every desk · 4 languages · 34 tests · official conformance check: PASS on all three sites
 
-[**Live: Yojana Mitra**](https://yojana-mesh.netlify.app/) ·
-[**Central desk**](https://yojana-mesh-central.netlify.app/) ·
-[**Karnataka desk**](https://yojana-mesh-karnataka.netlify.app/) ·
+[**Live: Yojana Mitra**](https://yojana-mesh.web.app/) ·
+[**Central desk**](https://yojana-mesh-central.web.app/) ·
+[**Karnataka desk**](https://yojana-mesh-karnataka.web.app/) ·
 [**How it works**](#5-how-it-works) ·
 [**Try it locally**](#4-try-it)
 
@@ -48,9 +48,9 @@ Three agent websites, each on its own origin, built on the [Worldwide Agentic We
 
 | Site | Role |
 |---|---|
-| **[Yojana Mitra](https://yojana-mesh.netlify.app/)** (citizen assistant) | The farmer answers simple questions (form or chat, in English, Kannada, Hindi or Marathi). Mitra asks permission per desk, fetches each desk's published rules, verifies the SHA-256 fingerprint, and runs a deterministic rules engine **in the browser**. It shows what the farmer can apply for, the cash a year not yet claimed, why other schemes don't fit, and the one next question that would decide more. |
-| **[Central Farm Schemes Desk](https://yojana-mesh-central.netlify.app/)** | Publishes 11 central schemes (PM-KISAN, KCC, PMFBY, PMFME, PM-KUSUM, …) as `schemes.json` in the open `yojana-desk/v1` format, pinned in its manifest. Its own assistant answers questions about documents and where to apply, and starts an application **in the desk's own window**. |
-| **[Karnataka Raitha Schemes Desk](https://yojana-mesh-karnataka.netlify.app/)** | The same for 6 Karnataka schemes (Krishi Bhagya, Ganga Kalyana, Raitha Vidya Nidhi, …). A second, independent publisher. |
+| **[Yojana Mitra](https://yojana-mesh.web.app/)** (citizen assistant) | The farmer answers simple questions (form or chat, in English, Kannada, Hindi or Marathi). Mitra asks permission per desk, fetches each desk's published rules, verifies the SHA-256 fingerprint, and runs a deterministic rules engine **in the browser**. It shows what the farmer can apply for, the cash a year not yet claimed, why other schemes don't fit, and the one next question that would decide more. |
+| **[Central Farm Schemes Desk](https://yojana-mesh-central.web.app/)** | Publishes 11 central schemes (PM-KISAN, KCC, PMFBY, PMFME, PM-KUSUM, …) as `schemes.json` in the open `yojana-desk/v1` format, pinned in its manifest. Its own assistant answers questions about documents and where to apply, and starts an application **in the desk's own window**. |
+| **[Karnataka Raitha Schemes Desk](https://yojana-mesh-karnataka.web.app/)** | The same for 6 Karnataka schemes (Krishi Bhagya, Ganga Kalyana, Raitha Vidya Nidhi, …). A second, independent publisher. |
 
 The point: **the rules travel to the answers; the answers never travel to the rules.** A desk learns only "someone asked about scheme X". Any other department can join by publishing a file in the same format.
 
@@ -64,7 +64,7 @@ The point: **the rules travel to the answers; the answers never travel to the ru
 
 ## 4. Try it
 
-**Online:** open [yojana-mesh.netlify.app](https://yojana-mesh.netlify.app/), answer a few questions, press **Allow and read rules** on each desk, then **Check my schemes**. The answers and results work without any AI key.
+**Online:** open [yojana-mesh.web.app](https://yojana-mesh.web.app/), answer a few questions, press **Allow and read rules** on each desk, then **Check my schemes**. The answers and results work without any AI key.
 
 To use the chat assistant, open **⚙ AI model settings** at the bottom of the page and add your own key (bring your own key: Otari, OpenRouter or Google AI Studio). The site never supplies or stores a key on a server.
 
@@ -73,7 +73,7 @@ To use the chat assistant, open **⚙ AI model settings** at the bottom of the p
 ```bash
 git clone https://github.com/TUSHARARORATA/yojana-mesh.git
 cd yojana-mesh
-npm test        # builds dist/local and runs 33 tests
+npm test        # builds dist/local and runs 34 tests
 npm run serve   # Mitra http://localhost:8080, desks http://127.0.0.1:8081 and http://[::1]:8082
 ```
 
@@ -119,14 +119,14 @@ Any department can become a desk by publishing three things: a `schemes.json` in
 
 ```bash
 node src/kit/validate-desk.mjs path/to/schemes.json
-node src/kit/validate-desk.mjs https://yojana-mesh-central.netlify.app/central_scheme_desk
+node src/kit/validate-desk.mjs https://yojana-mesh-central.web.app/central_scheme_desk
 ```
 
 Yojana Mitra can also add any desk by its network URL from the page ("Add a desk").
 
 ## 7. Tests and conformance
 
-- **33 tests** (`npm test`): the rules engine on a reference farmer; the format validator and CLI; the desk client refusing a tampered file and a manifest with no fingerprint; Mitra fetching nothing before consent and nothing after a decline, sending no answers in any request, and sharing only answered question ids with the model; the desk's application book keeping only the last four mobile digits and returning no visitor details to the assistant; every action schema using only the runtime's allowed keywords; manifests pinning the exact bytes of each rules file.
+- **34 tests** (`npm test`): the rules engine on a reference farmer; the format validator and CLI; the desk client refusing a tampered file and a manifest with no fingerprint; Mitra fetching nothing before consent and nothing after a decline, sending no answers in any request, and sharing only answered question ids with the model; the desk's application book keeping only the last four mobile digits and returning no visitor details to the assistant; every action schema using only the runtime's allowed keywords; manifests pinning the exact bytes of each rules file.
 - **Official conformance check** (`conformance/check_site.mjs` from the spec repository): **PASS** on all three sites, including P5 "the page asks before it contacts a partner", with two agents in Mitra's network.
 
 ## 8. Project layout

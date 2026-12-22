@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the three Yojana Mesh sites into dist/<target>/<site>/.
 //   node scripts/build.mjs --target local   (http://localhost:8080 and friends)
-//   node scripts/build.mjs --target prod    (the https Netlify sites)
+//   node scripts/build.mjs --target prod    (the https Firebase Hosting sites)
 // Each desk gets its schemes (by level), its rules file pinned by SHA-256 in its manifest,
 // the browser runtime, the kit, and its network built and checked with the official
 // agentify-website build script.
@@ -36,7 +36,7 @@ function parseArgs(argv) {
 }
 
 /**
- * :param url: A site URL such as https://x.netlify.app/.
+ * :param url: A site URL such as https://x.web.app/.
  * :return: Its origin.
  */
 const originOf = (url) => new URL(url).origin;
@@ -93,7 +93,7 @@ function favicon(color, letter) {
 }
 
 /**
- * The Netlify headers: CORS on the public agent files, the worker's CSP, and a page CSP
+ * The _headers rules (Firebase headers via scripts/deploy.mjs): CORS on the public agent files, the worker's CSP, and a page CSP
  * that allows only this site, the AI routers and the listed partner sites.
  *
  * :param network: The network name.
