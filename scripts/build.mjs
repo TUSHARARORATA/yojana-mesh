@@ -282,6 +282,60 @@ async function buildDesk(desk, urls, distRoot, quiet) {
  * :param quiet: Hide build output.
  * :return: A promise of the build summary.
  */
+/**
+ * List every module the page's entry scripts import (statically), so the page head can
+ * preload them all at once instead of one import level per network round trip.
+ *
+ * :param out: The built site folder.
+ * :return: Site-relative paths, such as "runtime/engine.js".
+ */
+export function moduleGraph(out) {
+  const html = readFileSync(join(out, "index.html"), "utf8");
+  const entries = [...html.matchAll(/<script type="module" src="\.\/([^"]+)"/g)].map((m) => m[1]);
+  const seen = new Set();
+  const visit = (rel) => {
+    if (seen.has(rel) || !existsSync(join(out, rel))) {
+      return;
+    }
+    seen.add(rel);
+    const code = readFileSync(join(out, rel), "utf8");
+    for (const m of code.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;]*?from\s*["'](\.{1,2}\/[^"']+)["']|(?:^|\n)\s*import\s*["'](\.{1,2}\/[^"']+)["']/g)) {
+      const spec = m[1] ?? m[2];
+      visit(join(dirname(rel), spec).replace(/\\/g, "/"));
+    }
+    // Literal dynamic imports the page makes while it starts (site.js loads the runtime).
+    // The LangChain runner bundle loads only with ?runner=langchain, so it is not preloaded.
+    for (const m of code.matchAll(/\bimport\(\s*["'](\.{1,2}\/[^"']+)["']\s*\)/g)) {
+      if (!m[1].includes("agent-runner.bundle")) {
+        visit(join(dirname(rel), m[1]).replace(/\\/g, "/"));
+      }
+    }
+  };
+  entries.forEach(visit);
+  // The runtime imports the manifest's action module by name once it has read the manifest.
+  const manifestFile = join(out, "agent-manifest.json");
+  const actionModule = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")).actions?.module : null;
+  if (typeof actionModule === "string" && actionModule.startsWith("./")) {
+    visit(actionModule.slice(2));
+  }
+  return [...seen].filter((rel) => !entries.includes(rel));
+}
+
+/**
+ * Add modulepreload links for the whole module graph to the page head.
+ *
+ * :param out: The built site folder.
+ * :return: How many modules are preloaded.
+ */
+export function addModulePreload(out) {
+  const file = join(out, "index.html");
+  const html = readFileSync(file, "utf8");
+  const mods = moduleGraph(out);
+  const links = mods.map((rel) => `  <link rel="modulepreload" href="./${rel}">`).join("\n");
+  writeFileSync(file, html.replace(/(\s*<script type="module")/, `\n${links}$1`));
+  return mods.length;
+}
+
 export async function buildAll(target, quiet = false) {
   const urls = TARGETS[target];
   const distRoot = join(ROOT, "dist", target);
@@ -296,6 +350,11 @@ export async function buildAll(target, quiet = false) {
     const { buildMitra } = await import(mitraBuild);
     const pageHeaders = (network, partners) => headers(network, partners, target === "prod");
     mitra = await buildMitra({ urls, distRoot, desks, quiet, helpers: { copyBase, stylesheet, favicon, headers: pageHeaders, manifest, buildNetwork, fill, originOf, ROOT } });
+  }
+  for (const site of ["mitra", ...desks.map((d) => d.id)]) {
+    if (existsSync(join(distRoot, site, "index.html"))) {
+      addModulePreload(join(distRoot, site));
+    }
   }
   const summary = { target, built: new Date().toISOString(), mitra, desks };
   writeFileSync(join(distRoot, "build-summary.json"), `${JSON.stringify(summary, null, 2)}\n`);

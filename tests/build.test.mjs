@@ -52,3 +52,14 @@ test("no build output carries an API key", async () => {
     }
   }
 });
+
+test("each page preloads its whole module graph, so it starts in one round of requests", async () => {
+  for (const site of ["mitra", "central", "karnataka"]) {
+    const html = await readFile(path.join(DIST, site, "index.html"), "utf8");
+    for (const rel of ["runtime/index.js", "runtime/engine.js", "site-actions.js"]) {
+      assert.ok(html.includes(`<link rel="modulepreload" href="./${rel}">`), `${site} ${rel}`);
+    }
+    assert.ok(!html.includes("sandbox-worker"), "the worker is not a page module");
+    assert.ok(!html.includes("agent-runner.bundle"), "the optional 1.5 MB runner loads only when asked for");
+  }
+});
